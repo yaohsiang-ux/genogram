@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社工家系圖繪製工具</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg: #F7F5F0;
+    --panel-bg: #FFFFFF;
+    --border: #D4CFC6;
+    --text: #2C2A25;
+    --text-secondary: #6B6560;
+    --accent: #D65A31;
+    --accent-hover: #C04E28;
+    --male: #4A7FB5;
+    --female: #C0536E;
+    --unknown: #7A7A7A;
+    --selected: #D65A31;
+    --canvas-bg: #FDFCFA;
+    --grid-line: #EDE9E2;
+    --toolbar-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --card-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--toolbar-shadow);
+    z-index: 100;
+    flex-shrink: 0;
+  }
+
+  header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  header .brand .logo {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 14px;
+  }
+
+  header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  header h1 span {
+    font-weight: 300;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-left: 8px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--panel-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .btn:hover { background: #F0EDE6; }
+  .btn.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.danger { color: #C0392B; }
+  .btn.danger:hover { background: #FDF0EF; }
+
+  .btn svg { width: 15px; height: 15px; }
+
+  /* ── Main Layout ── */
+  .main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 220px;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 50;
+  }
+
+  .sidebar-section {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .tool-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--canvas-bg);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: inherit;
+  }
+
+  .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tool-btn.active { border-color: var(--accent); background: #FFF5F0; color: var(--accent); }
+
+  .tool-btn svg { width: 28px; height: 28px; }
+
+  .rel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rel-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--canvas-bg);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: inherit;
+    text-align: left;
+  }
+
+  .rel-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rel-btn.active { border-color: var(--accent); background: #FFF5F0; color: var(--accent); }
+
+  .rel-line-preview {
+    width: 30px;
+    height: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── Canvas ── */
+  .canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--canvas-bg);
+  }
+
+  canvas#mainCanvas {
+    position: absolute;
+    top: 0; left: 0;
+    cursor: default;
+  }
+
+  .canvas-hint {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.85);
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+
+  /* ── Properties Panel ── */
+  .properties-panel {
+    width: 240px;
+    background: var(--panel-bg);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    flex-shrink: 0;
+    z-index: 50;
+  }
+
+  .prop-section {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prop-section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .prop-field {
+    margin-bottom: 10px;
+  }
+
+  .prop-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+  }
+
+  .prop-field input, .prop-field select, .prop-field textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--canvas-bg);
+    color: var(--text);
+  }
+
+  .prop-field textarea {
+    height: 60px;
+    resize: vertical;
+  }
+
+  .prop-field input:focus, .prop-field select:focus, .prop-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .prop-empty {
+    padding: 30px 14px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 6px;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--accent);
+  }
+
+  /* ── Zoom Controls ── */
+  .zoom-controls {
+    position: absolute;
+    bottom: 50px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 60;
+  }
+
+  .zoom-btn {
+    width: 34px; height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--panel-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text);
+    transition: all 0.15s;
+    box-shadow: var(--card-shadow);
+  }
+
+  .zoom-btn:hover { background: #F0EDE6; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    padding: 24px;
+    width: 360px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .modal h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  /* ── Legend ── */
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="brand">
+    <div class="logo">系</div>
+    <h1>社工家系圖<span>Genogram Editor</span></h1>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="clearAll()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+      清空
+    </button>
+    <button class="btn primary" onclick="exportPNG()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      匯出 PNG
+    </button>
+  </div>
+</header>
+
+<!-- Main -->
+<div class="main-layout">
+  <!-- Left Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <h3>新增成員</h3>
+      <div class="tool-grid">
+        <button class="tool-btn" id="tool-male" onclick="setTool('male')">
+          <svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="#4A7FB5" stroke-width="2.5"/></svg>
+          男性
+        </button>
+        <button class="tool-btn" id="tool-female" onclick="setTool('female')">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#C0536E" stroke-width="2.5"/></svg>
+          女性
+        </button>
+        <button class="tool-btn" id="tool-unknown" onclick="setTool('unknown')">
+          <svg viewBox="0 0 40 40"><polygon points="20,5 35,20 20,35 5,20" fill="none" stroke="#7A7A7A" stroke-width="2.5"/></svg>
+          未知性別
+        </button>
+        <button class="tool-btn" id="tool-select" onclick="setTool('select')">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 10L20 32L23 22L33 19Z"/></svg>
+          選取
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>連線關係</h3>
+      <div class="rel-list">
+        <button class="rel-btn" id="rel-marriage" onclick="setRelTool('marriage')">
+          <svg class="rel-line-preview" viewBox="0 0 30 6"><line x1="0" y1="3" x2="30" y2="3" stroke="#2C2A25" stroke-width="2"/></svg>
+          婚姻／伴侶
+        </button>
+        <button class="rel-btn" id="rel-divorced" onclick="setRelTool('divorced')">
+          <svg class="rel-line-preview" viewBox="0 0 30 6"><line x1="0" y1="3" x2="30" y2="3" stroke="#2C2A25" stroke-width="2"/><line x1="13" y1="0" x2="17" y2="6" stroke="#C0392B" stroke-width="1.5"/><line x1="17" y1="0" x2="21" y2="6" stroke="#C0392B" stroke-width="1.5"/></svg>
+          離婚
+        </button>
+        <button class="rel-btn" id="rel-child" onclick="setRelTool('child')">
+          <svg class="rel-line-preview" viewBox="0 0 30 10"><line x1="15" y1="0" x2="15" y2="10" stroke="#2C2A25" stroke-width="2"/></svg>
+          親子
+        </button>
+        <button class="rel-btn" id="rel-close" onclick="setRelTool('close')">
+          <svg class="rel-line-preview" viewBox="0 0 30 8"><line x1="0" y1="2" x2="30" y2="2" stroke="#2E7D32" stroke-width="2"/><line x1="0" y1="6" x2="30" y2="6" stroke="#2E7D32" stroke-width="2"/></svg>
+          親密
+        </button>
+        <button class="rel-btn" id="rel-conflict" onclick="setRelTool('conflict')">
+          <svg class="rel-line-preview" viewBox="0 0 30 6"><polyline points="0,3 5,0 10,6 15,0 20,6 25,0 30,3" fill="none" stroke="#C0392B" stroke-width="1.5"/></svg>
+          衝突
+        </button>
+        <button class="rel-btn" id="rel-cutoff" onclick="setRelTool('cutoff')">
+          <svg class="rel-line-preview" viewBox="0 0 30 6"><line x1="0" y1="3" x2="30" y2="3" stroke="#2C2A25" stroke-width="2" stroke-dasharray="4 3"/></svg>
+          斷裂／疏離
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>圖例</h3>
+      <div class="legend-strip">
+        <div class="legend-item"><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#4A7FB5" stroke-width="1.5"/></svg> 男</div>
+        <div class="legend-item"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="none" stroke="#C0536E" stroke-width="1.5"/></svg> 女</div>
+        <div class="legend-item"><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#4A7FB5" stroke-width="1.5"/><line x1="1" y1="1" x2="13" y2="13" stroke="#C0392B" stroke-width="1.5"/><line x1="13" y1="1" x2="1" y2="13" stroke="#C0392B" stroke-width="1.5"/></svg> 已歿</div>
+        <div class="legend-item"><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" fill="#4A7FB5" stroke="#4A7FB5" stroke-width="1.5"/></svg> 個案</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <div class="canvas-container" id="canvasContainer">
+    <canvas id="mainCanvas"></canvas>
+    <div class="canvas-hint" id="canvasHint">點擊畫布新增成員，或切換至「選取」模式編輯</div>
+    <div class="zoom-controls">
+      <button class="zoom-btn" onclick="zoomIn()">＋</button>
+      <button class="zoom-btn" onclick="zoomOut()">－</button>
+      <button class="zoom-btn" onclick="zoomReset()" style="font-size:11px;">1:1</button>
+    </div>
+  </div>
+
+  <!-- Right Properties -->
+  <div class="properties-panel" id="propsPanel">
+    <div class="prop-empty" id="propEmpty">
+      選取一個成員以編輯屬性
+    </div>
+    <div id="propContent" style="display:none;">
+      <div class="prop-section">
+        <h3>基本資料</h3>
+        <div class="prop-field">
+          <label>姓名</label>
+          <input type="text" id="propName" oninput="updateProp('name', this.value)">
+        </div>
+        <div class="prop-field">
+          <label>年齡</label>
+          <input type="text" id="propAge" oninput="updateProp('age', this.value)" placeholder="如：78">
+        </div>
+        <div class="prop-field">
+          <label>稱謂</label>
+          <input type="text" id="propTitle" oninput="updateProp('title', this.value)" placeholder="如：案父、案母">
+        </div>
+      </div>
+      <div class="prop-section">
+        <h3>狀態</h3>
+        <label class="checkbox-row">
+          <input type="checkbox" id="propDeceased" onchange="updateProp('deceased', this.checked)">
+          已歿
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="propIsClient" onchange="updateProp('isClient', this.checked)">
+          標記為個案（IP）
+        </label>
+      </div>
+      <div class="prop-section">
+        <h3>備註</h3>
+        <div class="prop-field">
+          <textarea id="propNotes" oninput="updateProp('notes', this.value)" placeholder="如：主照顧者、中風病史..."></textarea>
+        </div>
+      </div>
+      <div class="prop-section">
+        <button class="btn danger" onclick="deleteSelected()" style="width:100%;justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+          刪除此成員
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ───── Data Model ─────
+let nodes = [];
+let edges = [];
+let nodeIdCounter = 0;
+
+let currentTool = 'male'; // male | female | unknown | select
+let currentRelTool = null; // marriage | divorced | child | close | conflict | cutoff
+let selectedNodeId = null;
+let relSourceId = null;
+
+let panX = 0, panY = 0, scale = 1;
+let isPanning = false, panStartX = 0, panStartY = 0;
+let dragNodeId = null, dragOffsetX = 0, dragOffsetY = 0;
+
+const NODE_SIZE = 36;
+const canvas = document.getElementById('mainCanvas');
+const ctx = canvas.getContext('2d');
+const container = document.getElementById('canvasContainer');
+
+function resizeCanvas() {
+  canvas.width = container.clientWidth * 2;
+  canvas.height = container.clientHeight * 2;
+  canvas.style.width = container.clientWidth + 'px';
+  canvas.style.height = container.clientHeight + 'px';
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(2,2);
+  draw();
+}
+window.addEventListener('resize', resizeCanvas);
+
+// ───── Tools ─────
+function setTool(t) {
+  currentTool = t;
+  currentRelTool = null;
+  relSourceId = null;
+  document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.rel-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('tool-' + t);
+  if (el) el.classList.add('active');
+  updateHint();
+}
+
+function setRelTool(r) {
+  currentRelTool = r;
+  currentTool = 'select';
+  relSourceId = null;
+  document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.rel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tool-select').classList.add('active');
+  const el = document.getElementById('rel-' + r);
+  if (el) el.classList.add('active');
+  updateHint();
+}
+
+function updateHint() {
+  const hint = document.getElementById('canvasHint');
+  if (currentRelTool) {
+    hint.textContent = relSourceId != null ? '點選第二個成員完成連線' : '點選第一個成員開始連線';
+  } else if (currentTool === 'select') {
+    hint.textContent = '點擊成員選取，拖曳移動位置，右鍵平移畫布';
+  } else {
+    hint.textContent = '點擊畫布新增成員';
+  }
+}
+
+// ───── Canvas → World coords ─────
+function screenToWorld(sx, sy) {
+  const rect = container.getBoundingClientRect();
+  return {
+    x: (sx - rect.left - panX) / scale,
+    y: (sy - rect.top - panY) / scale
+  };
+}
+
+function hitTest(wx, wy) {
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i];
+    const hs = NODE_SIZE / 2;
+    if (wx >= n.x - hs && wx <= n.x + hs && wy >= n.y - hs && wy <= n.y + hs) {
+      return n.id;
+    }
+  }
+  return null;
+}
+
+// ───── Node CRUD ─────
+function addNode(type, wx, wy) {
+  const node = {
+    id: nodeIdCounter++,
+    type, // male | female | unknown
+    x: wx, y: wy,
+    name: '', age: '', title: '', notes: '',
+    deceased: false,
+    isClient: false
+  };
+  nodes.push(node);
+  selectNode(node.id);
+  draw();
+}
+
+function selectNode(id) {
+  selectedNodeId = id;
+  const n = nodes.find(n => n.id === id);
+  if (n) {
+    document.getElementById('propEmpty').style.display = 'none';
+    document.getElementById('propContent').style.display = 'block';
+    document.getElementById('propName').value = n.name;
+    document.getElementById('propAge').value = n.age;
+    document.getElementById('propTitle').value = n.title;
+    document.getElementById('propDeceased').checked = n.deceased;
+    document.getElementById('propIsClient').checked = n.isClient;
+    document.getElementById('propNotes').value = n.notes;
+  } else {
+    selectedNodeId = null;
+    document.getElementById('propEmpty').style.display = 'block';
+    document.getElementById('propContent').style.display = 'none';
+  }
+  draw();
+}
+
+function updateProp(key, val) {
+  const n = nodes.find(n => n.id === selectedNodeId);
+  if (n) { n[key] = val; draw(); }
+}
+
+function deleteSelected() {
+  if (selectedNodeId == null) return;
+  nodes = nodes.filter(n => n.id !== selectedNodeId);
+  edges = edges.filter(e => e.from !== selectedNodeId && e.to !== selectedNodeId);
+  selectNode(null);
+  draw();
+}
+
+function clearAll() {
+  if (nodes.length === 0 && edges.length === 0) return;
+  if (!confirm('確定要清空所有內容嗎？')) return;
+  nodes = []; edges = []; nodeIdCounter = 0;
+  selectNode(null);
+  relSourceId = null;
+  draw();
+}
+
+// ───── Mouse Events ─────
+canvas.addEventListener('mousedown', e => {
+  if (e.button === 1 || (e.button === 0 && e.altKey) || e.button === 2) {
+    isPanning = true;
+    panStartX = e.clientX - panX;
+    panStartY = e.clientY - panY;
+    canvas.style.cursor = 'grabbing';
+    e.preventDefault();
+    return;
+  }
+
+  const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+  const hitId = hitTest(wx, wy);
+
+  // Relationship mode
+  if (currentRelTool) {
+    if (hitId != null) {
+      if (relSourceId == null) {
+        relSourceId = hitId;
+        selectNode(hitId);
+        updateHint();
+      } else if (hitId !== relSourceId) {
+        // Check duplicate
+        const dup = edges.find(ed =>
+          ed.type === currentRelTool &&
+          ((ed.from === relSourceId && ed.to === hitId) || (ed.from === hitId && ed.to === relSourceId))
+        );
+        if (!dup) {
+          edges.push({ from: relSourceId, to: hitId, type: currentRelTool });
+        }
+        relSourceId = null;
+        updateHint();
+        draw();
+      }
+    }
+    return;
+  }
+
+  if (currentTool === 'select') {
+    if (hitId != null) {
+      selectNode(hitId);
+      dragNodeId = hitId;
+      const n = nodes.find(n => n.id === hitId);
+      dragOffsetX = wx - n.x;
+      dragOffsetY = wy - n.y;
+      canvas.style.cursor = 'move';
+    } else {
+      selectNode(null);
+    }
+    return;
+  }
+
+  // Add node
+  if (['male','female','unknown'].includes(currentTool)) {
+    addNode(currentTool, wx, wy);
+  }
+});
+
+canvas.addEventListener('mousemove', e => {
+  if (isPanning) {
+    panX = e.clientX - panStartX;
+    panY = e.clientY - panStartY;
+    draw();
+    return;
+  }
+  if (dragNodeId != null) {
+    const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+    const n = nodes.find(n => n.id === dragNodeId);
+    if (n) { n.x = wx - dragOffsetX; n.y = wy - dragOffsetY; draw(); }
+    return;
+  }
+
+  // Hover cursor
+  const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+  const hid = hitTest(wx, wy);
+  if (currentTool === 'select' || currentRelTool) {
+    canvas.style.cursor = hid != null ? 'pointer' : 'default';
+  } else {
+    canvas.style.cursor = 'crosshair';
+  }
+});
+
+canvas.addEventListener('mouseup', () => {
+  isPanning = false;
+  dragNodeId = null;
+  if (currentTool === 'select') canvas.style.cursor = 'default';
+});
+
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = container.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  const newScale = Math.max(0.2, Math.min(3, scale * delta));
+  panX = mx - (mx - panX) * (newScale / scale);
+  panY = my - (my - panY) * (newScale / scale);
+  scale = newScale;
+  draw();
+}, { passive: false });
+
+// ───── Zoom buttons ─────
+function zoomIn() { scale = Math.min(3, scale * 1.2); draw(); }
+function zoomOut() { scale = Math.max(0.2, scale * 0.8); draw(); }
+function zoomReset() { scale = 1; panX = 0; panY = 0; draw(); }
+
+// ───── Drawing ─────
+function draw() {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.save();
+  ctx.translate(panX, panY);
+  ctx.scale(scale, scale);
+
+  // Grid
+  const gridSize = 40;
+  const startX = Math.floor(-panX / scale / gridSize) * gridSize - gridSize;
+  const startY = Math.floor(-panY / scale / gridSize) * gridSize - gridSize;
+  const endX = startX + w / scale + gridSize * 2;
+  const endY = startY + h / scale + gridSize * 2;
+
+  ctx.strokeStyle = '#EDE9E2';
+  ctx.lineWidth = 0.5;
+  for (let x = startX; x <= endX; x += gridSize) {
+    ctx.beginPath(); ctx.moveTo(x, startY); ctx.lineTo(x, endY); ctx.stroke();
+  }
+  for (let y = startY; y <= endY; y += gridSize) {
+    ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(endX, y); ctx.stroke();
+  }
+
+  // Edges
+  edges.forEach(e => {
+    const from = nodes.find(n => n.id === e.from);
+    const to = nodes.find(n => n.id === e.to);
+    if (!from || !to) return;
+    drawEdge(from, to, e.type);
+  });
+
+  // Nodes
+  nodes.forEach(n => drawNode(n));
+
+  ctx.restore();
+}
+
+function drawEdge(from, to, type) {
+  const hs = NODE_SIZE / 2;
+  let fx = from.x, fy = from.y, tx = to.x, ty = to.y;
+
+  ctx.save();
+
+  if (type === 'child') {
+    // Parent on top, child on bottom
+    let parent = from, child = to;
+    if (from.y > to.y) { parent = to; child = from; }
+    const midY = parent.y + hs + (child.y - hs - parent.y - hs) / 2;
+    ctx.strokeStyle = '#2C2A25';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(parent.x, parent.y + hs);
+    ctx.lineTo(parent.x, midY);
+    ctx.lineTo(child.x, midY);
+    ctx.lineTo(child.x, child.y - hs);
+    ctx.stroke();
+  } else if (type === 'marriage') {
+    ctx.strokeStyle = '#2C2A25';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    // Horizontal from side to side
+    let left = from, right = to;
+    if (from.x > to.x) { left = to; right = from; }
+    ctx.moveTo(left.x + hs, left.y);
+    ctx.lineTo(right.x - hs, right.y);
+    ctx.stroke();
+  } else if (type === 'divorced') {
+    ctx.strokeStyle = '#2C2A25';
+    ctx.lineWidth = 2;
+    let left = from, right = to;
+    if (from.x > to.x) { left = to; right = from; }
+    ctx.beginPath();
+    ctx.moveTo(left.x + hs, left.y);
+    ctx.lineTo(right.x - hs, right.y);
+    ctx.stroke();
+    // Slash marks
+    const mx = (left.x + hs + right.x - hs) / 2;
+    const my = (left.y + right.y) / 2;
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(mx - 4, my - 6); ctx.lineTo(mx + 2, my + 6);
+    ctx.moveTo(mx + 2, my - 6); ctx.lineTo(mx + 8, my + 6);
+    ctx.stroke();
+  } else if (type === 'close') {
+    ctx.strokeStyle = '#2E7D32';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke();
+    // Second parallel line
+    const dx = tx - fx, dy = ty - fy;
+    const len = Math.sqrt(dx*dx+dy*dy) || 1;
+    const nx = -dy/len * 3, ny = dx/len * 3;
+    ctx.beginPath(); ctx.moveTo(fx+nx, fy+ny); ctx.lineTo(tx+nx, ty+ny); ctx.stroke();
+  } else if (type === 'conflict') {
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = 2;
+    // Zigzag
+    const dx = tx - fx, dy = ty - fy;
+    const len = Math.sqrt(dx*dx+dy*dy) || 1;
+    const segments = Math.max(4, Math.floor(len / 12));
+    const nx = -dy/len * 5, ny = dx/len * 5;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy);
+    for (let i = 1; i <= segments; i++) {
+      const t = i / segments;
+      const px = fx + dx * t;
+      const py = fy + dy * t;
+      if (i < segments) {
+        const sign = i % 2 === 0 ? 1 : -1;
+        ctx.lineTo(px + nx * sign, py + ny * sign);
+      } else {
+        ctx.lineTo(tx, ty);
+      }
+    }
+    ctx.stroke();
+  } else if (type === 'cutoff') {
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+function drawNode(n) {
+  const hs = NODE_SIZE / 2;
+  const selected = n.id === selectedNodeId;
+  const relHighlight = n.id === relSourceId;
+
+  ctx.save();
+
+  // Fill bg
+  if (n.isClient) {
+    ctx.fillStyle = n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A';
+  } else {
+    ctx.fillStyle = '#FFFFFF';
+  }
+
+  const strokeColor = selected ? '#D65A31' : relHighlight ? '#E6AF2E' :
+    n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A';
+
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = selected || relHighlight ? 3 : 2;
+
+  if (n.type === 'male') {
+    ctx.beginPath();
+    ctx.rect(n.x - hs, n.y - hs, NODE_SIZE, NODE_SIZE);
+    ctx.fill(); ctx.stroke();
+  } else if (n.type === 'female') {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, hs, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(n.x, n.y - hs);
+    ctx.lineTo(n.x + hs, n.y);
+    ctx.lineTo(n.x, n.y + hs);
+    ctx.lineTo(n.x - hs, n.y);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+
+  // Deceased X
+  if (n.deceased) {
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(n.x - hs + 4, n.y - hs + 4);
+    ctx.lineTo(n.x + hs - 4, n.y + hs - 4);
+    ctx.moveTo(n.x + hs - 4, n.y - hs + 4);
+    ctx.lineTo(n.x - hs + 4, n.y + hs - 4);
+    ctx.stroke();
+  }
+
+  // Labels below
+  ctx.textAlign = 'center';
+  const labelColor = n.isClient ? strokeColor : '#2C2A25';
+  let labelY = n.y + hs + 14;
+
+  if (n.name) {
+    ctx.fillStyle = labelColor;
+    ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+    ctx.fillText(n.name, n.x, labelY);
+    labelY += 14;
+  }
+
+  if (n.title) {
+    ctx.fillStyle = '#6B6560';
+    ctx.font = '11px "Noto Sans TC", sans-serif';
+    ctx.fillText(n.title, n.x, labelY);
+    labelY += 13;
+  }
+
+  if (n.age) {
+    ctx.fillStyle = '#6B6560';
+    ctx.font = '11px "Noto Sans TC", sans-serif';
+    ctx.fillText(n.age + '歲', n.x, labelY);
+    labelY += 13;
+  }
+
+  if (n.notes) {
+    ctx.fillStyle = '#999';
+    ctx.font = '10px "Noto Sans TC", sans-serif';
+    const noteText = n.notes.length > 10 ? n.notes.slice(0, 10) + '…' : n.notes;
+    ctx.fillText(noteText, n.x, labelY);
+  }
+
+  ctx.restore();
+}
+
+// ───── Export ─────
+function exportPNG() {
+  if (nodes.length === 0) { alert('畫布上尚無任何成員'); return; }
+
+  // Calculate bounding box
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    minX = Math.min(minX, n.x - NODE_SIZE);
+    minY = Math.min(minY, n.y - NODE_SIZE);
+    maxX = Math.max(maxX, n.x + NODE_SIZE);
+    maxY = Math.max(maxY, n.y + NODE_SIZE + 60); // label space
+  });
+
+  const padding = 60;
+  minX -= padding; minY -= padding;
+  maxX += padding; maxY += padding;
+
+  const expW = maxX - minX;
+  const expH = maxY - minY;
+  const ratio = 2;
+
+  const expCanvas = document.createElement('canvas');
+  expCanvas.width = expW * ratio;
+  expCanvas.height = expH * ratio;
+  const ectx = expCanvas.getContext('2d');
+  ectx.scale(ratio, ratio);
+
+  // White background
+  ectx.fillStyle = '#FDFCFA';
+  ectx.fillRect(0, 0, expW, expH);
+
+  // Title
+  ectx.fillStyle = '#2C2A25';
+  ectx.font = 'bold 16px "Noto Sans TC", sans-serif';
+  ectx.textAlign = 'left';
+  ectx.fillText('家系圖 Genogram', 20, 28);
+
+  // Draw into export context using translation
+  const origCtx = ctx;
+  // Temporarily swap context
+  ectx.save();
+  ectx.translate(-minX, -minY);
+
+  // Draw edges
+  const savedCtx = ctx;
+  // We need to redraw using export canvas context
+  // Reuse draw functions with export context
+  const exportDraw = () => {
+    edges.forEach(e => {
+      const from = nodes.find(n => n.id === e.from);
+      const to = nodes.find(n => n.id === e.to);
+      if (!from || !to) return;
+      exportDrawEdge(ectx, from, to, e.type);
+    });
+    const savedSelected = selectedNodeId;
+    const savedRel = relSourceId;
+    selectedNodeId = null;
+    relSourceId = null;
+    nodes.forEach(n => exportDrawNode(ectx, n));
+    selectedNodeId = savedSelected;
+    relSourceId = savedRel;
+  };
+
+  exportDraw();
+  ectx.restore();
+
+  // Download
+  const link = document.createElement('a');
+  link.download = '家系圖_' + new Date().toISOString().slice(0,10) + '.png';
+  link.href = expCanvas.toDataURL('image/png');
+  link.click();
+}
+
+function exportDrawEdge(c, from, to, type) {
+  const hs = NODE_SIZE / 2;
+  let fx = from.x, fy = from.y, tx = to.x, ty = to.y;
+  c.save();
+
+  if (type === 'child') {
+    let parent = from, child = to;
+    if (from.y > to.y) { parent = to; child = from; }
+    const midY = parent.y + hs + (child.y - hs - parent.y - hs) / 2;
+    c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(parent.x, parent.y + hs);
+    c.lineTo(parent.x, midY);
+    c.lineTo(child.x, midY);
+    c.lineTo(child.x, child.y - hs);
+    c.stroke();
+  } else if (type === 'marriage') {
+    c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
+    let left = from, right = to;
+    if (from.x > to.x) { left = to; right = from; }
+    c.beginPath();
+    c.moveTo(left.x + hs, left.y);
+    c.lineTo(right.x - hs, right.y);
+    c.stroke();
+  } else if (type === 'divorced') {
+    c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
+    let left = from, right = to;
+    if (from.x > to.x) { left = to; right = from; }
+    c.beginPath(); c.moveTo(left.x + hs, left.y); c.lineTo(right.x - hs, right.y); c.stroke();
+    const mx = (left.x + hs + right.x - hs) / 2;
+    const my = (left.y + right.y) / 2;
+    c.strokeStyle = '#C0392B'; c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(mx - 4, my - 6); c.lineTo(mx + 2, my + 6);
+    c.moveTo(mx + 2, my - 6); c.lineTo(mx + 8, my + 6);
+    c.stroke();
+  } else if (type === 'close') {
+    c.strokeStyle = '#2E7D32'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(fx, fy); c.lineTo(tx, ty); c.stroke();
+    const dx = tx - fx, dy = ty - fy;
+    const len = Math.sqrt(dx*dx+dy*dy) || 1;
+    const nx = -dy/len * 3, ny = dx/len * 3;
+    c.beginPath(); c.moveTo(fx+nx, fy+ny); c.lineTo(tx+nx, ty+ny); c.stroke();
+  } else if (type === 'conflict') {
+    c.strokeStyle = '#C0392B'; c.lineWidth = 2;
+    const dx = tx - fx, dy = ty - fy;
+    const len = Math.sqrt(dx*dx+dy*dy) || 1;
+    const segments = Math.max(4, Math.floor(len / 12));
+    const nx = -dy/len * 5, ny = dx/len * 5;
+    c.beginPath(); c.moveTo(fx, fy);
+    for (let i = 1; i <= segments; i++) {
+      const t = i / segments;
+      const px = fx + dx * t, py = fy + dy * t;
+      if (i < segments) { const s = i%2===0?1:-1; c.lineTo(px+nx*s, py+ny*s); }
+      else c.lineTo(tx, ty);
+    }
+    c.stroke();
+  } else if (type === 'cutoff') {
+    c.strokeStyle = '#666'; c.lineWidth = 2; c.setLineDash([6,4]);
+    c.beginPath(); c.moveTo(fx, fy); c.lineTo(tx, ty); c.stroke();
+    c.setLineDash([]);
+  }
+  c.restore();
+}
+
+function exportDrawNode(c, n) {
+  const hs = NODE_SIZE / 2;
+  c.save();
+
+  if (n.isClient) {
+    c.fillStyle = n.type==='male'?'#4A7FB5':n.type==='female'?'#C0536E':'#7A7A7A';
+  } else {
+    c.fillStyle = '#FFFFFF';
+  }
+
+  const strokeColor = n.type==='male'?'#4A7FB5':n.type==='female'?'#C0536E':'#7A7A7A';
+  c.strokeStyle = strokeColor; c.lineWidth = 2;
+
+  if (n.type === 'male') {
+    c.beginPath(); c.rect(n.x-hs, n.y-hs, NODE_SIZE, NODE_SIZE); c.fill(); c.stroke();
+  } else if (n.type === 'female') {
+    c.beginPath(); c.arc(n.x, n.y, hs, 0, Math.PI*2); c.fill(); c.stroke();
+  } else {
+    c.beginPath(); c.moveTo(n.x, n.y-hs); c.lineTo(n.x+hs, n.y); c.lineTo(n.x, n.y+hs); c.lineTo(n.x-hs, n.y); c.closePath(); c.fill(); c.stroke();
+  }
+
+  if (n.deceased) {
+    c.strokeStyle = '#C0392B'; c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(n.x-hs+4, n.y-hs+4); c.lineTo(n.x+hs-4, n.y+hs-4);
+    c.moveTo(n.x+hs-4, n.y-hs+4); c.lineTo(n.x-hs+4, n.y+hs-4);
+    c.stroke();
+  }
+
+  c.textAlign = 'center';
+  const labelColor = '#2C2A25';
+  let labelY = n.y + hs + 14;
+
+  if (n.name) {
+    c.fillStyle = labelColor; c.font = 'bold 12px "Noto Sans TC", sans-serif';
+    c.fillText(n.name, n.x, labelY); labelY += 14;
+  }
+  if (n.title) {
+    c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC", sans-serif';
+    c.fillText(n.title, n.x, labelY); labelY += 13;
+  }
+  if (n.age) {
+    c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC", sans-serif';
+    c.fillText(n.age + '歲', n.x, labelY); labelY += 13;
+  }
+  if (n.notes) {
+    c.fillStyle = '#999'; c.font = '10px "Noto Sans TC", sans-serif';
+    const noteText = n.notes.length > 10 ? n.notes.slice(0,10)+'…' : n.notes;
+    c.fillText(noteText, n.x, labelY);
+  }
+  c.restore();
+}
+
+// ───── Init ─────
+setTool('male');
+resizeCanvas();
+</script>
+</body>
+</html>
