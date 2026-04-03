@@ -18,9 +18,7 @@
     --male: #4A7FB5;
     --female: #C0536E;
     --unknown: #7A7A7A;
-    --selected: #D65A31;
     --canvas-bg: #FDFCFA;
-    --grid-line: #EDE9E2;
     --toolbar-shadow: 0 2px 12px rgba(0,0,0,0.06);
     --card-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
@@ -37,7 +35,6 @@
     flex-direction: column;
   }
 
-  /* ── Header ── */
   header {
     background: var(--panel-bg);
     border-bottom: 1px solid var(--border);
@@ -50,11 +47,7 @@
     flex-shrink: 0;
   }
 
-  header .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  header .brand { display: flex; align-items: center; gap: 10px; }
 
   header .brand .logo {
     width: 28px; height: 28px;
@@ -64,25 +57,11 @@
     color: white; font-weight: 700; font-size: 14px;
   }
 
-  header h1 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
+  header h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+  header h1 span { font-weight: 300; color: var(--text-secondary); font-size: 12px; margin-left: 8px; }
 
-  header h1 span {
-    font-weight: 300;
-    color: var(--text-secondary);
-    font-size: 12px;
-    margin-left: 8px;
-  }
+  .header-actions { display: flex; gap: 8px; }
 
-  .header-actions {
-    display: flex;
-    gap: 8px;
-  }
-
-  /* ── Buttons ── */
   .btn {
     padding: 7px 14px;
     border: 1px solid var(--border);
@@ -98,27 +77,17 @@
     transition: all 0.15s;
     font-weight: 500;
   }
-
   .btn:hover { background: #F0EDE6; }
-  .btn.primary {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-  }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn:disabled:hover { background: var(--panel-bg); }
+  .btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
   .btn.primary:hover { background: var(--accent-hover); }
   .btn.danger { color: #C0392B; }
   .btn.danger:hover { background: #FDF0EF; }
-
   .btn svg { width: 15px; height: 15px; }
 
-  /* ── Main Layout ── */
-  .main-layout {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-  }
+  .main-layout { display: flex; flex: 1; overflow: hidden; }
 
-  /* ── Sidebar ── */
   .sidebar {
     width: 220px;
     background: var(--panel-bg);
@@ -127,12 +96,10 @@
     flex-direction: column;
     flex-shrink: 0;
     z-index: 50;
+    overflow-y: auto;
   }
 
-  .sidebar-section {
-    padding: 14px;
-    border-bottom: 1px solid var(--border);
-  }
+  .sidebar-section { padding: 14px; border-bottom: 1px solid var(--border); }
 
   .sidebar-section h3 {
     font-size: 11px;
@@ -143,256 +110,98 @@
     font-weight: 500;
   }
 
-  .tool-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
   .tool-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 10px 6px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--canvas-bg);
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 11px;
-    color: var(--text-secondary);
-    font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 10px 6px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--canvas-bg); cursor: pointer; transition: all 0.15s;
+    font-size: 11px; color: var(--text-secondary); font-family: inherit;
   }
-
   .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
   .tool-btn.active { border-color: var(--accent); background: #FFF5F0; color: var(--accent); }
-
   .tool-btn svg { width: 28px; height: 28px; }
 
-  .rel-list {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .rel-list { display: flex; flex-direction: column; gap: 4px; }
 
   .rel-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--canvas-bg);
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 12px;
-    color: var(--text-secondary);
-    font-family: inherit;
-    text-align: left;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--canvas-bg); cursor: pointer; transition: all 0.15s;
+    font-size: 12px; color: var(--text-secondary); font-family: inherit; text-align: left;
   }
-
   .rel-btn:hover { border-color: var(--accent); color: var(--accent); }
   .rel-btn.active { border-color: var(--accent); background: #FFF5F0; color: var(--accent); }
+  .rel-line-preview { width: 30px; height: 2px; flex-shrink: 0; }
 
-  .rel-line-preview {
-    width: 30px;
-    height: 2px;
-    flex-shrink: 0;
-  }
-
-  /* ── Canvas ── */
-  .canvas-container {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    background: var(--canvas-bg);
-  }
-
-  canvas#mainCanvas {
-    position: absolute;
-    top: 0; left: 0;
-    cursor: default;
-  }
+  .canvas-container { flex: 1; position: relative; overflow: hidden; background: var(--canvas-bg); }
+  canvas#mainCanvas { position: absolute; top: 0; left: 0; cursor: default; }
 
   .canvas-hint {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    color: var(--text-secondary);
-    background: rgba(255,255,255,0.85);
-    padding: 5px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    pointer-events: none;
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: var(--text-secondary);
+    background: rgba(255,255,255,0.85); padding: 5px 14px;
+    border-radius: 20px; border: 1px solid var(--border); pointer-events: none;
   }
 
-  /* ── Properties Panel ── */
   .properties-panel {
-    width: 240px;
-    background: var(--panel-bg);
-    border-left: 1px solid var(--border);
-    overflow-y: auto;
-    flex-shrink: 0;
-    z-index: 50;
+    width: 240px; background: var(--panel-bg);
+    border-left: 1px solid var(--border); overflow-y: auto; flex-shrink: 0; z-index: 50;
   }
 
-  .prop-section {
-    padding: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-
+  .prop-section { padding: 14px; border-bottom: 1px solid var(--border); }
   .prop-section h3 {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-    font-weight: 500;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--text-secondary); margin-bottom: 10px; font-weight: 500;
   }
-
-  .prop-field {
-    margin-bottom: 10px;
-  }
-
-  .prop-field label {
-    display: block;
-    font-size: 12px;
-    color: var(--text-secondary);
-    margin-bottom: 3px;
-  }
-
+  .prop-field { margin-bottom: 10px; }
+  .prop-field label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 3px; }
   .prop-field input, .prop-field select, .prop-field textarea {
-    width: 100%;
-    padding: 6px 8px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    font-family: inherit;
-    font-size: 13px;
-    background: var(--canvas-bg);
-    color: var(--text);
+    width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px;
+    font-family: inherit; font-size: 13px; background: var(--canvas-bg); color: var(--text);
   }
+  .prop-field textarea { height: 60px; resize: vertical; }
+  .prop-field input:focus, .prop-field select:focus, .prop-field textarea:focus { outline: none; border-color: var(--accent); }
 
-  .prop-field textarea {
-    height: 60px;
-    resize: vertical;
-  }
-
-  .prop-field input:focus, .prop-field select:focus, .prop-field textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  .prop-empty {
-    padding: 30px 14px;
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 13px;
-  }
+  .prop-empty { padding: 30px 14px; text-align: center; color: var(--text-secondary); font-size: 13px; }
 
   .checkbox-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; cursor: pointer; margin-bottom: 6px;
   }
+  .checkbox-row input[type="checkbox"] { width: auto; accent-color: var(--accent); }
 
-  .checkbox-row input[type="checkbox"] {
-    width: auto;
-    accent-color: var(--accent);
-  }
-
-  /* ── Zoom Controls ── */
   .zoom-controls {
-    position: absolute;
-    bottom: 50px;
-    right: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    z-index: 60;
+    position: absolute; bottom: 50px; right: 16px;
+    display: flex; flex-direction: column; gap: 4px; z-index: 60;
   }
-
   .zoom-btn {
-    width: 34px; height: 34px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--panel-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 16px;
-    color: var(--text);
-    transition: all 0.15s;
-    box-shadow: var(--card-shadow);
+    width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--panel-bg); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; color: var(--text); transition: all 0.15s; box-shadow: var(--card-shadow);
   }
-
   .zoom-btn:hover { background: #F0EDE6; }
 
-  /* ── Modal ── */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.3);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .modal-overlay.show { display: flex; }
-
-  .modal {
-    background: var(--panel-bg);
-    border-radius: 12px;
-    padding: 24px;
-    width: 360px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
-  }
-
-  .modal h2 {
-    font-size: 16px;
-    margin-bottom: 16px;
-  }
-
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 16px;
-  }
-
-  /* ── Legend ── */
-  .legend-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 4px 0;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 10px;
-    color: var(--text-secondary);
-  }
+  .legend-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text-secondary); }
 </style>
 </head>
 <body>
 
-<!-- Header -->
 <header>
   <div class="brand">
     <div class="logo">系</div>
     <h1>社工家系圖<span>Genogram Editor</span></h1>
   </div>
   <div class="header-actions">
+    <button class="btn" id="undoBtn" onclick="undo()" disabled title="Ctrl+Z">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13a4 4 0 010 8H7"/><path d="M3 10l4-4M3 10l4 4"/></svg>
+      上一步
+    </button>
+    <button class="btn" id="redoBtn" onclick="redo()" disabled title="Ctrl+Shift+Z">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H8a4 4 0 000 8h9"/><path d="M21 10l-4-4M21 10l-4 4"/></svg>
+      下一步
+    </button>
     <button class="btn" onclick="clearAll()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
       清空
@@ -404,9 +213,7 @@
   </div>
 </header>
 
-<!-- Main -->
 <div class="main-layout">
-  <!-- Left Sidebar -->
   <div class="sidebar">
     <div class="sidebar-section">
       <h3>新增成員</h3>
@@ -429,7 +236,6 @@
         </button>
       </div>
     </div>
-
     <div class="sidebar-section">
       <h3>連線關係</h3>
       <div class="rel-list">
@@ -459,7 +265,6 @@
         </button>
       </div>
     </div>
-
     <div class="sidebar-section">
       <h3>圖例</h3>
       <div class="legend-strip">
@@ -471,7 +276,6 @@
     </div>
   </div>
 
-  <!-- Canvas -->
   <div class="canvas-container" id="canvasContainer">
     <canvas id="mainCanvas"></canvas>
     <div class="canvas-hint" id="canvasHint">點擊畫布新增成員，或切換至「選取」模式編輯</div>
@@ -482,43 +286,23 @@
     </div>
   </div>
 
-  <!-- Right Properties -->
-  <div class="properties-panel" id="propsPanel">
-    <div class="prop-empty" id="propEmpty">
-      選取一個成員以編輯屬性
-    </div>
+  <div class="properties-panel">
+    <div class="prop-empty" id="propEmpty">選取一個成員以編輯屬性</div>
     <div id="propContent" style="display:none;">
       <div class="prop-section">
         <h3>基本資料</h3>
-        <div class="prop-field">
-          <label>姓名</label>
-          <input type="text" id="propName" oninput="updateProp('name', this.value)">
-        </div>
-        <div class="prop-field">
-          <label>年齡</label>
-          <input type="text" id="propAge" oninput="updateProp('age', this.value)" placeholder="如：78">
-        </div>
-        <div class="prop-field">
-          <label>稱謂</label>
-          <input type="text" id="propTitle" oninput="updateProp('title', this.value)" placeholder="如：案父、案母">
-        </div>
+        <div class="prop-field"><label>姓名</label><input type="text" id="propName" oninput="updateProp('name', this.value)"></div>
+        <div class="prop-field"><label>年齡</label><input type="text" id="propAge" oninput="updateProp('age', this.value)" placeholder="如：78"></div>
+        <div class="prop-field"><label>稱謂</label><input type="text" id="propTitle" oninput="updateProp('title', this.value)" placeholder="如：案父、案母"></div>
       </div>
       <div class="prop-section">
         <h3>狀態</h3>
-        <label class="checkbox-row">
-          <input type="checkbox" id="propDeceased" onchange="updateProp('deceased', this.checked)">
-          已歿
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" id="propIsClient" onchange="updateProp('isClient', this.checked)">
-          標記為個案（IP）
-        </label>
+        <label class="checkbox-row"><input type="checkbox" id="propDeceased" onchange="updateProp('deceased', this.checked)"> 已歿</label>
+        <label class="checkbox-row"><input type="checkbox" id="propIsClient" onchange="updateProp('isClient', this.checked)"> 標記為個案（IP）</label>
       </div>
       <div class="prop-section">
         <h3>備註</h3>
-        <div class="prop-field">
-          <textarea id="propNotes" oninput="updateProp('notes', this.value)" placeholder="如：主照顧者、中風病史..."></textarea>
-        </div>
+        <div class="prop-field"><textarea id="propNotes" oninput="updateProp('notes', this.value)" placeholder="如：主照顧者、中風病史..."></textarea></div>
       </div>
       <div class="prop-section">
         <button class="btn danger" onclick="deleteSelected()" style="width:100%;justify-content:center;">
@@ -531,41 +315,96 @@
 </div>
 
 <script>
-// ───── Data Model ─────
+// ───── Data ─────
 let nodes = [];
 let edges = [];
 let nodeIdCounter = 0;
 
-let currentTool = 'male'; // male | female | unknown | select
-let currentRelTool = null; // marriage | divorced | child | close | conflict | cutoff
+let currentTool = 'male';
+let currentRelTool = null;
 let selectedNodeId = null;
 let relSourceId = null;
 
 let panX = 0, panY = 0, scale = 1;
 let isPanning = false, panStartX = 0, panStartY = 0;
 let dragNodeId = null, dragOffsetX = 0, dragOffsetY = 0;
+let hasDragged = false;
 
 const NODE_SIZE = 36;
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
 const container = document.getElementById('canvasContainer');
 
+// ───── Undo / Redo ─────
+let undoStack = [];
+let redoStack = [];
+const MAX_UNDO = 50;
+
+function snapshot() {
+  const state = JSON.stringify({ nodes, edges, nodeIdCounter });
+  if (undoStack.length > 0 && undoStack[undoStack.length - 1] === state) return;
+  undoStack.push(state);
+  if (undoStack.length > MAX_UNDO) undoStack.shift();
+  redoStack = [];
+  updateUndoButtons();
+}
+
+function restoreState(state) {
+  const s = JSON.parse(state);
+  nodes = s.nodes;
+  edges = s.edges;
+  nodeIdCounter = s.nodeIdCounter;
+  selectNode(null);
+  relSourceId = null;
+  draw();
+}
+
+function undo() {
+  if (undoStack.length === 0) return;
+  redoStack.push(JSON.stringify({ nodes, edges, nodeIdCounter }));
+  restoreState(undoStack.pop());
+  updateUndoButtons();
+}
+
+function redo() {
+  if (redoStack.length === 0) return;
+  undoStack.push(JSON.stringify({ nodes, edges, nodeIdCounter }));
+  restoreState(redoStack.pop());
+  updateUndoButtons();
+}
+
+function updateUndoButtons() {
+  document.getElementById('undoBtn').disabled = undoStack.length === 0;
+  document.getElementById('redoBtn').disabled = redoStack.length === 0;
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'z') {
+    e.preventDefault();
+    if (e.shiftKey) redo(); else undo();
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'y') { e.preventDefault(); redo(); }
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+    deleteSelected();
+  }
+});
+
+// ───── Canvas ─────
 function resizeCanvas() {
   canvas.width = container.clientWidth * 2;
   canvas.height = container.clientHeight * 2;
   canvas.style.width = container.clientWidth + 'px';
   canvas.style.height = container.clientHeight + 'px';
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(2,2);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(2, 2);
   draw();
 }
 window.addEventListener('resize', resizeCanvas);
 
 // ───── Tools ─────
 function setTool(t) {
-  currentTool = t;
-  currentRelTool = null;
-  relSourceId = null;
+  currentTool = t; currentRelTool = null; relSourceId = null;
   document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.rel-btn').forEach(b => b.classList.remove('active'));
   const el = document.getElementById('tool-' + t);
@@ -574,9 +413,7 @@ function setTool(t) {
 }
 
 function setRelTool(r) {
-  currentRelTool = r;
-  currentTool = 'select';
-  relSourceId = null;
+  currentRelTool = r; currentTool = 'select'; relSourceId = null;
   document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.rel-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tool-select').classList.add('active');
@@ -590,44 +427,30 @@ function updateHint() {
   if (currentRelTool) {
     hint.textContent = relSourceId != null ? '點選第二個成員完成連線' : '點選第一個成員開始連線';
   } else if (currentTool === 'select') {
-    hint.textContent = '點擊成員選取，拖曳移動位置，右鍵平移畫布';
+    hint.textContent = '點擊成員選取，拖曳移動，右鍵或 Alt+拖曳平移畫布';
   } else {
     hint.textContent = '點擊畫布新增成員';
   }
 }
 
-// ───── Canvas → World coords ─────
 function screenToWorld(sx, sy) {
   const rect = container.getBoundingClientRect();
-  return {
-    x: (sx - rect.left - panX) / scale,
-    y: (sy - rect.top - panY) / scale
-  };
+  return { x: (sx - rect.left - panX) / scale, y: (sy - rect.top - panY) / scale };
 }
 
 function hitTest(wx, wy) {
   for (let i = nodes.length - 1; i >= 0; i--) {
-    const n = nodes[i];
-    const hs = NODE_SIZE / 2;
-    if (wx >= n.x - hs && wx <= n.x + hs && wy >= n.y - hs && wy <= n.y + hs) {
-      return n.id;
-    }
+    const n = nodes[i], hs = NODE_SIZE / 2;
+    if (wx >= n.x - hs && wx <= n.x + hs && wy >= n.y - hs && wy <= n.y + hs) return n.id;
   }
   return null;
 }
 
-// ───── Node CRUD ─────
+// ───── CRUD ─────
 function addNode(type, wx, wy) {
-  const node = {
-    id: nodeIdCounter++,
-    type, // male | female | unknown
-    x: wx, y: wy,
-    name: '', age: '', title: '', notes: '',
-    deceased: false,
-    isClient: false
-  };
-  nodes.push(node);
-  selectNode(node.id);
+  snapshot();
+  nodes.push({ id: nodeIdCounter++, type, x: wx, y: wy, name: '', age: '', title: '', notes: '', deceased: false, isClient: false });
+  selectNode(nodeIdCounter - 1);
   draw();
 }
 
@@ -651,61 +474,49 @@ function selectNode(id) {
   draw();
 }
 
+let propTimer = null;
 function updateProp(key, val) {
   const n = nodes.find(n => n.id === selectedNodeId);
-  if (n) { n[key] = val; draw(); }
+  if (!n) return;
+  clearTimeout(propTimer);
+  propTimer = setTimeout(() => snapshot(), 500);
+  n[key] = val;
+  draw();
 }
 
 function deleteSelected() {
   if (selectedNodeId == null) return;
+  snapshot();
   nodes = nodes.filter(n => n.id !== selectedNodeId);
   edges = edges.filter(e => e.from !== selectedNodeId && e.to !== selectedNodeId);
-  selectNode(null);
-  draw();
+  selectNode(null); draw();
 }
 
 function clearAll() {
   if (nodes.length === 0 && edges.length === 0) return;
   if (!confirm('確定要清空所有內容嗎？')) return;
+  snapshot();
   nodes = []; edges = []; nodeIdCounter = 0;
-  selectNode(null);
-  relSourceId = null;
-  draw();
+  selectNode(null); relSourceId = null; draw();
 }
 
-// ───── Mouse Events ─────
+// ───── Mouse ─────
 canvas.addEventListener('mousedown', e => {
   if (e.button === 1 || (e.button === 0 && e.altKey) || e.button === 2) {
-    isPanning = true;
-    panStartX = e.clientX - panX;
-    panStartY = e.clientY - panY;
-    canvas.style.cursor = 'grabbing';
-    e.preventDefault();
-    return;
+    isPanning = true; panStartX = e.clientX - panX; panStartY = e.clientY - panY;
+    canvas.style.cursor = 'grabbing'; e.preventDefault(); return;
   }
-
-  const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+  const { x: wx, y: wy } = screenToWorld(e.clientX, e.clientY);
   const hitId = hitTest(wx, wy);
 
-  // Relationship mode
   if (currentRelTool) {
     if (hitId != null) {
-      if (relSourceId == null) {
-        relSourceId = hitId;
-        selectNode(hitId);
-        updateHint();
-      } else if (hitId !== relSourceId) {
-        // Check duplicate
-        const dup = edges.find(ed =>
-          ed.type === currentRelTool &&
-          ((ed.from === relSourceId && ed.to === hitId) || (ed.from === hitId && ed.to === relSourceId))
-        );
-        if (!dup) {
-          edges.push({ from: relSourceId, to: hitId, type: currentRelTool });
-        }
-        relSourceId = null;
-        updateHint();
-        draw();
+      if (relSourceId == null) { relSourceId = hitId; selectNode(hitId); updateHint(); }
+      else if (hitId !== relSourceId) {
+        const dup = edges.find(ed => ed.type === currentRelTool &&
+          ((ed.from === relSourceId && ed.to === hitId) || (ed.from === hitId && ed.to === relSourceId)));
+        if (!dup) { snapshot(); edges.push({ from: relSourceId, to: hitId, type: currentRelTool }); }
+        relSourceId = null; updateHint(); draw();
       }
     }
     return;
@@ -713,393 +524,194 @@ canvas.addEventListener('mousedown', e => {
 
   if (currentTool === 'select') {
     if (hitId != null) {
-      selectNode(hitId);
-      dragNodeId = hitId;
+      selectNode(hitId); dragNodeId = hitId; hasDragged = false;
       const n = nodes.find(n => n.id === hitId);
-      dragOffsetX = wx - n.x;
-      dragOffsetY = wy - n.y;
+      dragOffsetX = wx - n.x; dragOffsetY = wy - n.y;
       canvas.style.cursor = 'move';
-    } else {
-      selectNode(null);
-    }
+    } else { selectNode(null); }
     return;
   }
 
-  // Add node
-  if (['male','female','unknown'].includes(currentTool)) {
-    addNode(currentTool, wx, wy);
-  }
+  if (['male', 'female', 'unknown'].includes(currentTool)) addNode(currentTool, wx, wy);
 });
 
 canvas.addEventListener('mousemove', e => {
-  if (isPanning) {
-    panX = e.clientX - panStartX;
-    panY = e.clientY - panStartY;
-    draw();
-    return;
-  }
+  if (isPanning) { panX = e.clientX - panStartX; panY = e.clientY - panStartY; draw(); return; }
   if (dragNodeId != null) {
-    const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+    if (!hasDragged) { snapshot(); hasDragged = true; }
+    const { x: wx, y: wy } = screenToWorld(e.clientX, e.clientY);
     const n = nodes.find(n => n.id === dragNodeId);
     if (n) { n.x = wx - dragOffsetX; n.y = wy - dragOffsetY; draw(); }
     return;
   }
-
-  // Hover cursor
-  const {x: wx, y: wy} = screenToWorld(e.clientX, e.clientY);
+  const { x: wx, y: wy } = screenToWorld(e.clientX, e.clientY);
   const hid = hitTest(wx, wy);
-  if (currentTool === 'select' || currentRelTool) {
-    canvas.style.cursor = hid != null ? 'pointer' : 'default';
-  } else {
-    canvas.style.cursor = 'crosshair';
-  }
+  canvas.style.cursor = (currentTool === 'select' || currentRelTool)
+    ? (hid != null ? 'pointer' : 'default') : 'crosshair';
 });
 
-canvas.addEventListener('mouseup', () => {
-  isPanning = false;
-  dragNodeId = null;
-  if (currentTool === 'select') canvas.style.cursor = 'default';
-});
-
+canvas.addEventListener('mouseup', () => { isPanning = false; dragNodeId = null; hasDragged = false; if (currentTool === 'select') canvas.style.cursor = 'default'; });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
   const rect = container.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const my = e.clientY - rect.top;
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
   const delta = e.deltaY > 0 ? 0.9 : 1.1;
   const newScale = Math.max(0.2, Math.min(3, scale * delta));
   panX = mx - (mx - panX) * (newScale / scale);
   panY = my - (my - panY) * (newScale / scale);
-  scale = newScale;
-  draw();
+  scale = newScale; draw();
 }, { passive: false });
 
-// ───── Zoom buttons ─────
 function zoomIn() { scale = Math.min(3, scale * 1.2); draw(); }
 function zoomOut() { scale = Math.max(0.2, scale * 0.8); draw(); }
 function zoomReset() { scale = 1; panX = 0; panY = 0; draw(); }
 
-// ───── Drawing ─────
-function draw() {
-  const w = container.clientWidth;
-  const h = container.clientHeight;
-  ctx.clearRect(0, 0, w, h);
+// ═══════════════════════════════════════════
+// DRAWING
+// ═══════════════════════════════════════════
 
+function draw() {
+  const w = container.clientWidth, h = container.clientHeight;
+  ctx.clearRect(0, 0, w, h);
   ctx.save();
   ctx.translate(panX, panY);
   ctx.scale(scale, scale);
 
   // Grid
-  const gridSize = 40;
-  const startX = Math.floor(-panX / scale / gridSize) * gridSize - gridSize;
-  const startY = Math.floor(-panY / scale / gridSize) * gridSize - gridSize;
-  const endX = startX + w / scale + gridSize * 2;
-  const endY = startY + h / scale + gridSize * 2;
+  const gs = 40;
+  const sx = Math.floor(-panX / scale / gs) * gs - gs;
+  const sy = Math.floor(-panY / scale / gs) * gs - gs;
+  const ex = sx + w / scale + gs * 2, ey = sy + h / scale + gs * 2;
+  ctx.strokeStyle = '#EDE9E2'; ctx.lineWidth = 0.5;
+  for (let x = sx; x <= ex; x += gs) { ctx.beginPath(); ctx.moveTo(x, sy); ctx.lineTo(x, ey); ctx.stroke(); }
+  for (let y = sy; y <= ey; y += gs) { ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(ex, y); ctx.stroke(); }
 
-  ctx.strokeStyle = '#EDE9E2';
-  ctx.lineWidth = 0.5;
-  for (let x = startX; x <= endX; x += gridSize) {
-    ctx.beginPath(); ctx.moveTo(x, startY); ctx.lineTo(x, endY); ctx.stroke();
-  }
-  for (let y = startY; y <= endY; y += gridSize) {
-    ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(endX, y); ctx.stroke();
-  }
-
-  // Edges
+  // Non-child edges
   edges.forEach(e => {
-    const from = nodes.find(n => n.id === e.from);
-    const to = nodes.find(n => n.id === e.to);
-    if (!from || !to) return;
-    drawEdge(from, to, e.type);
+    if (e.type === 'child') return;
+    const a = nodes.find(n => n.id === e.from), b = nodes.find(n => n.id === e.to);
+    if (a && b) drawEdge(ctx, a, b, e.type);
   });
+
+  // Child edges with proper routing
+  drawAllChildEdges(ctx);
 
   // Nodes
-  nodes.forEach(n => drawNode(n));
-
+  nodes.forEach(n => drawNode(ctx, n, n.id === selectedNodeId, n.id === relSourceId));
   ctx.restore();
 }
 
-function drawEdge(from, to, type) {
+// ── Child edge routing ──
+// Groups children by shared parent (or parent-pair via marriage).
+// Draws: parent(s) → vertical drop → shared horizontal bar → vertical to each child.
+function drawAllChildEdges(c) {
   const hs = NODE_SIZE / 2;
-  let fx = from.x, fy = from.y, tx = to.x, ty = to.y;
+  const childEdges = edges.filter(e => e.type === 'child');
+  if (childEdges.length === 0) return;
 
-  ctx.save();
-
-  if (type === 'child') {
-    // Parent on top, child on bottom
-    let parent = from, child = to;
-    if (from.y > to.y) { parent = to; child = from; }
-    const midY = parent.y + hs + (child.y - hs - parent.y - hs) / 2;
-    ctx.strokeStyle = '#2C2A25';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(parent.x, parent.y + hs);
-    ctx.lineTo(parent.x, midY);
-    ctx.lineTo(child.x, midY);
-    ctx.lineTo(child.x, child.y - hs);
-    ctx.stroke();
-  } else if (type === 'marriage') {
-    ctx.strokeStyle = '#2C2A25';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    // Horizontal from side to side
-    let left = from, right = to;
-    if (from.x > to.x) { left = to; right = from; }
-    ctx.moveTo(left.x + hs, left.y);
-    ctx.lineTo(right.x - hs, right.y);
-    ctx.stroke();
-  } else if (type === 'divorced') {
-    ctx.strokeStyle = '#2C2A25';
-    ctx.lineWidth = 2;
-    let left = from, right = to;
-    if (from.x > to.x) { left = to; right = from; }
-    ctx.beginPath();
-    ctx.moveTo(left.x + hs, left.y);
-    ctx.lineTo(right.x - hs, right.y);
-    ctx.stroke();
-    // Slash marks
-    const mx = (left.x + hs + right.x - hs) / 2;
-    const my = (left.y + right.y) / 2;
-    ctx.strokeStyle = '#C0392B';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(mx - 4, my - 6); ctx.lineTo(mx + 2, my + 6);
-    ctx.moveTo(mx + 2, my - 6); ctx.lineTo(mx + 8, my + 6);
-    ctx.stroke();
-  } else if (type === 'close') {
-    ctx.strokeStyle = '#2E7D32';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke();
-    // Second parallel line
-    const dx = tx - fx, dy = ty - fy;
-    const len = Math.sqrt(dx*dx+dy*dy) || 1;
-    const nx = -dy/len * 3, ny = dx/len * 3;
-    ctx.beginPath(); ctx.moveTo(fx+nx, fy+ny); ctx.lineTo(tx+nx, ty+ny); ctx.stroke();
-  } else if (type === 'conflict') {
-    ctx.strokeStyle = '#C0392B';
-    ctx.lineWidth = 2;
-    // Zigzag
-    const dx = tx - fx, dy = ty - fy;
-    const len = Math.sqrt(dx*dx+dy*dy) || 1;
-    const segments = Math.max(4, Math.floor(len / 12));
-    const nx = -dy/len * 5, ny = dx/len * 5;
-    ctx.beginPath();
-    ctx.moveTo(fx, fy);
-    for (let i = 1; i <= segments; i++) {
-      const t = i / segments;
-      const px = fx + dx * t;
-      const py = fy + dy * t;
-      if (i < segments) {
-        const sign = i % 2 === 0 ? 1 : -1;
-        ctx.lineTo(px + nx * sign, py + ny * sign);
-      } else {
-        ctx.lineTo(tx, ty);
-      }
-    }
-    ctx.stroke();
-  } else if (type === 'cutoff') {
-    ctx.strokeStyle = '#666';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  ctx.restore();
-}
-
-function drawNode(n) {
-  const hs = NODE_SIZE / 2;
-  const selected = n.id === selectedNodeId;
-  const relHighlight = n.id === relSourceId;
-
-  ctx.save();
-
-  // Fill bg
-  if (n.isClient) {
-    ctx.fillStyle = n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A';
-  } else {
-    ctx.fillStyle = '#FFFFFF';
-  }
-
-  const strokeColor = selected ? '#D65A31' : relHighlight ? '#E6AF2E' :
-    n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A';
-
-  ctx.strokeStyle = strokeColor;
-  ctx.lineWidth = selected || relHighlight ? 3 : 2;
-
-  if (n.type === 'male') {
-    ctx.beginPath();
-    ctx.rect(n.x - hs, n.y - hs, NODE_SIZE, NODE_SIZE);
-    ctx.fill(); ctx.stroke();
-  } else if (n.type === 'female') {
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, hs, 0, Math.PI * 2);
-    ctx.fill(); ctx.stroke();
-  } else {
-    ctx.beginPath();
-    ctx.moveTo(n.x, n.y - hs);
-    ctx.lineTo(n.x + hs, n.y);
-    ctx.lineTo(n.x, n.y + hs);
-    ctx.lineTo(n.x - hs, n.y);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
-  }
-
-  // Deceased X
-  if (n.deceased) {
-    ctx.strokeStyle = '#C0392B';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(n.x - hs + 4, n.y - hs + 4);
-    ctx.lineTo(n.x + hs - 4, n.y + hs - 4);
-    ctx.moveTo(n.x + hs - 4, n.y - hs + 4);
-    ctx.lineTo(n.x - hs + 4, n.y + hs - 4);
-    ctx.stroke();
-  }
-
-  // Labels below
-  ctx.textAlign = 'center';
-  const labelColor = n.isClient ? strokeColor : '#2C2A25';
-  let labelY = n.y + hs + 14;
-
-  if (n.name) {
-    ctx.fillStyle = labelColor;
-    ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
-    ctx.fillText(n.name, n.x, labelY);
-    labelY += 14;
-  }
-
-  if (n.title) {
-    ctx.fillStyle = '#6B6560';
-    ctx.font = '11px "Noto Sans TC", sans-serif';
-    ctx.fillText(n.title, n.x, labelY);
-    labelY += 13;
-  }
-
-  if (n.age) {
-    ctx.fillStyle = '#6B6560';
-    ctx.font = '11px "Noto Sans TC", sans-serif';
-    ctx.fillText(n.age + '歲', n.x, labelY);
-    labelY += 13;
-  }
-
-  if (n.notes) {
-    ctx.fillStyle = '#999';
-    ctx.font = '10px "Noto Sans TC", sans-serif';
-    const noteText = n.notes.length > 10 ? n.notes.slice(0, 10) + '…' : n.notes;
-    ctx.fillText(noteText, n.x, labelY);
-  }
-
-  ctx.restore();
-}
-
-// ───── Export ─────
-function exportPNG() {
-  if (nodes.length === 0) { alert('畫布上尚無任何成員'); return; }
-
-  // Calculate bounding box
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  nodes.forEach(n => {
-    minX = Math.min(minX, n.x - NODE_SIZE);
-    minY = Math.min(minY, n.y - NODE_SIZE);
-    maxX = Math.max(maxX, n.x + NODE_SIZE);
-    maxY = Math.max(maxY, n.y + NODE_SIZE + 60); // label space
+  // Parse each child edge into parent/child
+  const parsed = [];
+  childEdges.forEach(e => {
+    const a = nodes.find(n => n.id === e.from), b = nodes.find(n => n.id === e.to);
+    if (!a || !b) return;
+    const parent = a.y <= b.y ? a : b;
+    const child = a.y <= b.y ? b : a;
+    parsed.push({ parentId: parent.id, childId: child.id });
   });
 
-  const padding = 60;
-  minX -= padding; minY -= padding;
-  maxX += padding; maxY += padding;
+  // Marriage map
+  const marriageTypes = new Set(['marriage', 'divorced']);
+  const partnerOf = {};
+  edges.forEach(e => {
+    if (!marriageTypes.has(e.type)) return;
+    partnerOf[e.from] = e.to;
+    partnerOf[e.to] = e.from;
+  });
 
-  const expW = maxX - minX;
-  const expH = maxY - minY;
-  const ratio = 2;
+  // Group: normalize parent-pair key so both parents map to same group
+  function groupKey(pid) {
+    const partner = partnerOf[pid];
+    if (partner != null) {
+      return [pid, partner].sort((a, b) => a - b).join('-');
+    }
+    return String(pid);
+  }
 
-  const expCanvas = document.createElement('canvas');
-  expCanvas.width = expW * ratio;
-  expCanvas.height = expH * ratio;
-  const ectx = expCanvas.getContext('2d');
-  ectx.scale(ratio, ratio);
+  const groups = {}; // key -> { parentIds: Set, childIds: Set }
+  parsed.forEach(({ parentId, childId }) => {
+    const key = groupKey(parentId);
+    if (!groups[key]) groups[key] = { parentIds: new Set(), childIds: new Set() };
+    groups[key].parentIds.add(parentId);
+    const partner = partnerOf[parentId];
+    if (partner != null) groups[key].parentIds.add(partner);
+    groups[key].childIds.add(childId);
+  });
 
-  // White background
-  ectx.fillStyle = '#FDFCFA';
-  ectx.fillRect(0, 0, expW, expH);
+  // Draw each group
+  Object.values(groups).forEach(group => {
+    const parentNodes = [...group.parentIds].map(id => nodes.find(n => n.id === id)).filter(Boolean);
+    const childNodes = [...group.childIds].map(id => nodes.find(n => n.id === id)).filter(Boolean);
+    if (parentNodes.length === 0 || childNodes.length === 0) return;
 
-  // Title
-  ectx.fillStyle = '#2C2A25';
-  ectx.font = 'bold 16px "Noto Sans TC", sans-serif';
-  ectx.textAlign = 'left';
-  ectx.fillText('家系圖 Genogram', 20, 28);
+    // Drop point: midpoint of parent pair, or single parent
+    let dropX, dropTopY;
+    if (parentNodes.length >= 2) {
+      dropX = (parentNodes[0].x + parentNodes[1].x) / 2;
+      dropTopY = Math.max(parentNodes[0].y, parentNodes[1].y) + hs;
+    } else {
+      dropX = parentNodes[0].x;
+      dropTopY = parentNodes[0].y + hs;
+    }
 
-  // Draw into export context using translation
-  const origCtx = ctx;
-  // Temporarily swap context
-  ectx.save();
-  ectx.translate(-minX, -minY);
+    // Bar Y: 40% between parents bottom and topmost child top
+    const topChildY = Math.min(...childNodes.map(ch => ch.y - hs));
+    const gap = topChildY - dropTopY;
+    const barY = dropTopY + Math.max(20, gap * 0.35);
 
-  // Draw edges
-  const savedCtx = ctx;
-  // We need to redraw using export canvas context
-  // Reuse draw functions with export context
-  const exportDraw = () => {
-    edges.forEach(e => {
-      const from = nodes.find(n => n.id === e.from);
-      const to = nodes.find(n => n.id === e.to);
-      if (!from || !to) return;
-      exportDrawEdge(ectx, from, to, e.type);
+    c.strokeStyle = '#2C2A25';
+    c.lineWidth = 2;
+
+    // Vertical from drop point to bar
+    c.beginPath();
+    c.moveTo(dropX, dropTopY);
+    c.lineTo(dropX, barY);
+    c.stroke();
+
+    // Horizontal bar spanning all children + drop point
+    const allX = childNodes.map(ch => ch.x).concat(dropX);
+    const minX = Math.min(...allX), maxX = Math.max(...allX);
+    c.beginPath();
+    c.moveTo(minX, barY);
+    c.lineTo(maxX, barY);
+    c.stroke();
+
+    // Vertical from bar to each child
+    childNodes.forEach(child => {
+      c.beginPath();
+      c.moveTo(child.x, barY);
+      c.lineTo(child.x, child.y - hs);
+      c.stroke();
     });
-    const savedSelected = selectedNodeId;
-    const savedRel = relSourceId;
-    selectedNodeId = null;
-    relSourceId = null;
-    nodes.forEach(n => exportDrawNode(ectx, n));
-    selectedNodeId = savedSelected;
-    relSourceId = savedRel;
-  };
-
-  exportDraw();
-  ectx.restore();
-
-  // Download
-  const link = document.createElement('a');
-  link.download = '家系圖_' + new Date().toISOString().slice(0,10) + '.png';
-  link.href = expCanvas.toDataURL('image/png');
-  link.click();
+  });
 }
 
-function exportDrawEdge(c, from, to, type) {
+function drawEdge(c, from, to, type) {
   const hs = NODE_SIZE / 2;
-  let fx = from.x, fy = from.y, tx = to.x, ty = to.y;
   c.save();
 
-  if (type === 'child') {
-    let parent = from, child = to;
-    if (from.y > to.y) { parent = to; child = from; }
-    const midY = parent.y + hs + (child.y - hs - parent.y - hs) / 2;
-    c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
-    c.beginPath();
-    c.moveTo(parent.x, parent.y + hs);
-    c.lineTo(parent.x, midY);
-    c.lineTo(child.x, midY);
-    c.lineTo(child.x, child.y - hs);
-    c.stroke();
-  } else if (type === 'marriage') {
+  if (type === 'marriage') {
     c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
     let left = from, right = to;
     if (from.x > to.x) { left = to; right = from; }
-    c.beginPath();
-    c.moveTo(left.x + hs, left.y);
-    c.lineTo(right.x - hs, right.y);
-    c.stroke();
+    c.beginPath(); c.moveTo(left.x + hs, left.y); c.lineTo(right.x - hs, right.y); c.stroke();
   } else if (type === 'divorced') {
     c.strokeStyle = '#2C2A25'; c.lineWidth = 2;
     let left = from, right = to;
     if (from.x > to.x) { left = to; right = from; }
     c.beginPath(); c.moveTo(left.x + hs, left.y); c.lineTo(right.x - hs, right.y); c.stroke();
-    const mx = (left.x + hs + right.x - hs) / 2;
-    const my = (left.y + right.y) / 2;
+    const mx = (left.x + hs + right.x - hs) / 2, my = (left.y + right.y) / 2;
     c.strokeStyle = '#C0392B'; c.lineWidth = 2;
     c.beginPath();
     c.moveTo(mx - 4, my - 6); c.lineTo(mx + 2, my + 6);
@@ -1107,84 +719,115 @@ function exportDrawEdge(c, from, to, type) {
     c.stroke();
   } else if (type === 'close') {
     c.strokeStyle = '#2E7D32'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(fx, fy); c.lineTo(tx, ty); c.stroke();
-    const dx = tx - fx, dy = ty - fy;
-    const len = Math.sqrt(dx*dx+dy*dy) || 1;
-    const nx = -dy/len * 3, ny = dx/len * 3;
-    c.beginPath(); c.moveTo(fx+nx, fy+ny); c.lineTo(tx+nx, ty+ny); c.stroke();
+    c.beginPath(); c.moveTo(from.x, from.y); c.lineTo(to.x, to.y); c.stroke();
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const nx = -dy / len * 3, ny = dx / len * 3;
+    c.beginPath(); c.moveTo(from.x + nx, from.y + ny); c.lineTo(to.x + nx, to.y + ny); c.stroke();
   } else if (type === 'conflict') {
     c.strokeStyle = '#C0392B'; c.lineWidth = 2;
-    const dx = tx - fx, dy = ty - fy;
-    const len = Math.sqrt(dx*dx+dy*dy) || 1;
-    const segments = Math.max(4, Math.floor(len / 12));
-    const nx = -dy/len * 5, ny = dx/len * 5;
-    c.beginPath(); c.moveTo(fx, fy);
-    for (let i = 1; i <= segments; i++) {
-      const t = i / segments;
-      const px = fx + dx * t, py = fy + dy * t;
-      if (i < segments) { const s = i%2===0?1:-1; c.lineTo(px+nx*s, py+ny*s); }
-      else c.lineTo(tx, ty);
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const segs = Math.max(4, Math.floor(len / 12));
+    const nx = -dy / len * 5, ny = dx / len * 5;
+    c.beginPath(); c.moveTo(from.x, from.y);
+    for (let i = 1; i <= segs; i++) {
+      const t = i / segs, px = from.x + dx * t, py = from.y + dy * t;
+      if (i < segs) { const s = i % 2 === 0 ? 1 : -1; c.lineTo(px + nx * s, py + ny * s); }
+      else c.lineTo(to.x, to.y);
     }
     c.stroke();
   } else if (type === 'cutoff') {
-    c.strokeStyle = '#666'; c.lineWidth = 2; c.setLineDash([6,4]);
-    c.beginPath(); c.moveTo(fx, fy); c.lineTo(tx, ty); c.stroke();
+    c.strokeStyle = '#666'; c.lineWidth = 2; c.setLineDash([6, 4]);
+    c.beginPath(); c.moveTo(from.x, from.y); c.lineTo(to.x, to.y); c.stroke();
     c.setLineDash([]);
   }
+
   c.restore();
 }
 
-function exportDrawNode(c, n) {
+function drawNode(c, n, selected, relHL) {
   const hs = NODE_SIZE / 2;
   c.save();
 
-  if (n.isClient) {
-    c.fillStyle = n.type==='male'?'#4A7FB5':n.type==='female'?'#C0536E':'#7A7A7A';
-  } else {
-    c.fillStyle = '#FFFFFF';
-  }
+  c.fillStyle = n.isClient
+    ? (n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A')
+    : '#FFFFFF';
 
-  const strokeColor = n.type==='male'?'#4A7FB5':n.type==='female'?'#C0536E':'#7A7A7A';
-  c.strokeStyle = strokeColor; c.lineWidth = 2;
+  const stroke = selected ? '#D65A31' : relHL ? '#E6AF2E'
+    : n.type === 'male' ? '#4A7FB5' : n.type === 'female' ? '#C0536E' : '#7A7A7A';
+  c.strokeStyle = stroke;
+  c.lineWidth = (selected || relHL) ? 3 : 2;
 
   if (n.type === 'male') {
-    c.beginPath(); c.rect(n.x-hs, n.y-hs, NODE_SIZE, NODE_SIZE); c.fill(); c.stroke();
+    c.beginPath(); c.rect(n.x - hs, n.y - hs, NODE_SIZE, NODE_SIZE); c.fill(); c.stroke();
   } else if (n.type === 'female') {
-    c.beginPath(); c.arc(n.x, n.y, hs, 0, Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(n.x, n.y, hs, 0, Math.PI * 2); c.fill(); c.stroke();
   } else {
-    c.beginPath(); c.moveTo(n.x, n.y-hs); c.lineTo(n.x+hs, n.y); c.lineTo(n.x, n.y+hs); c.lineTo(n.x-hs, n.y); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(n.x, n.y - hs); c.lineTo(n.x + hs, n.y); c.lineTo(n.x, n.y + hs); c.lineTo(n.x - hs, n.y); c.closePath(); c.fill(); c.stroke();
   }
 
   if (n.deceased) {
     c.strokeStyle = '#C0392B'; c.lineWidth = 2.5;
     c.beginPath();
-    c.moveTo(n.x-hs+4, n.y-hs+4); c.lineTo(n.x+hs-4, n.y+hs-4);
-    c.moveTo(n.x+hs-4, n.y-hs+4); c.lineTo(n.x-hs+4, n.y+hs-4);
+    c.moveTo(n.x - hs + 4, n.y - hs + 4); c.lineTo(n.x + hs - 4, n.y + hs - 4);
+    c.moveTo(n.x + hs - 4, n.y - hs + 4); c.lineTo(n.x - hs + 4, n.y + hs - 4);
     c.stroke();
   }
 
   c.textAlign = 'center';
-  const labelColor = '#2C2A25';
-  let labelY = n.y + hs + 14;
+  let ly = n.y + hs + 14;
+  if (n.name) { c.fillStyle = '#2C2A25'; c.font = 'bold 12px "Noto Sans TC",sans-serif'; c.fillText(n.name, n.x, ly); ly += 14; }
+  if (n.title) { c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC",sans-serif'; c.fillText(n.title, n.x, ly); ly += 13; }
+  if (n.age) { c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC",sans-serif'; c.fillText(n.age + '歲', n.x, ly); ly += 13; }
+  if (n.notes) { c.fillStyle = '#999'; c.font = '10px "Noto Sans TC",sans-serif'; c.fillText(n.notes.length > 10 ? n.notes.slice(0, 10) + '…' : n.notes, n.x, ly); }
 
-  if (n.name) {
-    c.fillStyle = labelColor; c.font = 'bold 12px "Noto Sans TC", sans-serif';
-    c.fillText(n.name, n.x, labelY); labelY += 14;
-  }
-  if (n.title) {
-    c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC", sans-serif';
-    c.fillText(n.title, n.x, labelY); labelY += 13;
-  }
-  if (n.age) {
-    c.fillStyle = '#6B6560'; c.font = '11px "Noto Sans TC", sans-serif';
-    c.fillText(n.age + '歲', n.x, labelY); labelY += 13;
-  }
-  if (n.notes) {
-    c.fillStyle = '#999'; c.font = '10px "Noto Sans TC", sans-serif';
-    const noteText = n.notes.length > 10 ? n.notes.slice(0,10)+'…' : n.notes;
-    c.fillText(noteText, n.x, labelY);
-  }
   c.restore();
+}
+
+// ───── Export PNG ─────
+function exportPNG() {
+  if (nodes.length === 0) { alert('畫布上尚無任何成員'); return; }
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    minX = Math.min(minX, n.x - NODE_SIZE);
+    minY = Math.min(minY, n.y - NODE_SIZE);
+    maxX = Math.max(maxX, n.x + NODE_SIZE);
+    maxY = Math.max(maxY, n.y + NODE_SIZE + 60);
+  });
+  const pad = 60;
+  minX -= pad; minY -= pad; maxX += pad; maxY += pad;
+
+  const expW = maxX - minX, expH = maxY - minY, r = 2;
+  const ec = document.createElement('canvas');
+  ec.width = expW * r; ec.height = expH * r;
+  const ectx = ec.getContext('2d');
+  ectx.scale(r, r);
+  ectx.fillStyle = '#FDFCFA'; ectx.fillRect(0, 0, expW, expH);
+
+  ectx.fillStyle = '#2C2A25';
+  ectx.font = 'bold 16px "Noto Sans TC",sans-serif';
+  ectx.textAlign = 'left';
+  ectx.fillText('家系圖 Genogram', 20, 28);
+
+  ectx.save();
+  ectx.translate(-minX, -minY);
+
+  edges.forEach(e => {
+    if (e.type === 'child') return;
+    const a = nodes.find(n => n.id === e.from), b = nodes.find(n => n.id === e.to);
+    if (a && b) drawEdge(ectx, a, b, e.type);
+  });
+  drawAllChildEdges(ectx);
+  nodes.forEach(n => drawNode(ectx, n, false, false));
+
+  ectx.restore();
+
+  const link = document.createElement('a');
+  link.download = '家系圖_' + new Date().toISOString().slice(0, 10) + '.png';
+  link.href = ec.toDataURL('image/png');
+  link.click();
 }
 
 // ───── Init ─────
